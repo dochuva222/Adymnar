@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dota 2 · Лор и способности</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0e14 0%, #1a1f2c 100%);
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      color: #e3e9f0;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* заголовок */
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #f5d572, #e2b13b, #c99c2a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(218, 165, 32, 0.5);
+      margin-bottom: 0.5rem;
+      animation: titlePulse 3s infinite alternate;
+    }
+
+    @keyframes titlePulse {
+      0% { text-shadow: 0 0 10px rgba(218, 165, 32, 0.3); }
+      100% { text-shadow: 0 0 30px rgba(255, 215, 0, 0.7); }
+    }
+
+    .sub {
+      color: #9aa8b9;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #3a4458;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      padding-inline: 2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* сетка */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    /* карточка */
+    .hero-card {
+      background: rgba(20, 28, 40, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.8rem 1.2rem 1.6rem;
+      box-shadow: 0 20px 30px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(220, 180, 80, 0.15) inset;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid #3e4a5e40;
+      cursor: pointer;
+      animation: floatHero 5s ease-in-out infinite;
+      transform: translateY(0);
+    }
+
+    .hero-card:nth-child(1) { animation-delay: 0s; }
+    .hero-card:nth-child(2) { animation-delay: 0.6s; }
+    .hero-card:nth-child(3) { animation-delay: 0.2s; }
+    .hero-card:nth-child(4) { animation-delay: 1s; }
+    .hero-card:nth-child(5) { animation-delay: 0.4s; }
+    .hero-card:nth-child(6) { animation-delay: 0.8s; }
+    .hero-card:nth-child(7) { animation-delay: 0.3s; }
+    .hero-card:nth-child(8) { animation-delay: 1.2s; }
+
+    @keyframes floatHero {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .hero-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 28px 35px -10px #000000cc, 0 0 0 1.5px #e2b13b inset;
+      background: rgba(30, 40, 58, 0.9);
+      transition: all 0.2s;
+      animation-play-state: paused;
+    }
+
+    /* Картинка персонажа */
+    .hero-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #c9a53b;
+      box-shadow: 0 0 0 4px #1e293b, 0 12px 25px -8px black;
+      margin-bottom: 1.2rem;
+      background: #0f172a;
+      transition: 0.3s;
+    }
+
+    .hero-card:hover .hero-image {
+      border-color: #f5d572;
+      box-shadow: 0 0 0 5px #1f2a3f, 0 15px 30px -5px #000, 0 0 20px #eebb2f60;
+    }
+
+    .hero-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+      color: #f3deba;
+      text-transform: uppercase;
+      text-shadow: 0 2px 5px #00000070;
+    }
+
+    .hero-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      background: #2e3b4e80;
+      padding: 0.25rem 1.2rem;
+      border-radius: 30px;
+      color: #c0ccdc;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      border: 1px solid #6a7a9130;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Блок способностей */
+    .abilities {
+      width: 100%;
+      margin: 0.8rem 0 1.2rem;
+      padding: 0.8rem 0.5rem;
+      background: #0f162280;
+      border-radius: 18px;
+      border-top: 1px solid #c9a53b40;
+      border-bottom: 1px solid #c9a53b40;
+    }
+
+    .abilities-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #d4bc8a;
+      margin-bottom: 0.6rem;
+    }
+
+    .ability-icons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ability-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 55px;
+    }
+
+    .ability-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid #a08142;
+      background: #1e2533;
+      object-fit: cover;
+    }
+
+    .ability-name {
+      font-size: 0.65rem;
+      color: #b9c6da;
+      margin-top: 4px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .lore-preview {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #b9c7da;
+      margin-bottom: 1.5rem;
+      padding: 0 0.3rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* кнопка */
+    .btn-lore {
+      background: transparent;
+      border: 2px solid #b49147;
+      color: #eed9a8;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.25s;
+      margin-top: auto;
+      box-shadow: 0 4px 12px #00000040;
+      width: 100%;
+      max-width: 170px;
+    }
+
+    .btn-lore i {
+      margin-right: 8px;
+    }
+
+    .btn-lore:hover {
+      background: #c9a53b;
+      color: #0c121c;
+      border-color: #f5e2b0;
+      box-shadow: 0 0 18px #eebb2f, 0 5px 12px black;
+      transform: scale(1.02);
+    }
+
+    /* Модальное окно */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #050a12e0;
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: #1a2332;
+      max-width: 550px;
+      width: 90%;
+      border-radius: 40px;
+      padding: 2rem 2rem 1.8rem;
+      box-shadow: 0 30px 50px #000000aa, 0 0 0 2px #b49147 inset;
+      border: 1px solid #ffdf9440;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.25s;
+      color: #eaeef3;
+    }
+
+    .active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-image {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 2px solid #c9a53b;
+      object-fit: cover;
+    }
+
+    .modal-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f3dca8;
+      line-height: 1.2;
+    }
+
+    .modal-sub {
+      color: #9fafc2;
+      font-size: 1rem;
+    }
+
+    .modal-lore {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 1.2rem 0 1.5rem;
+      color: #d6e1f0;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .modal-abilities {
+      background: #0f1928;
+      border-radius: 24px;
+      padding: 1rem 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .modal-abilities p {
+      color: #d6bc8a;
+      font-weight: bold;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .modal-ability-list {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-ability-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e2a3a;
+      padding: 5px 12px 5px 8px;
+      border-radius: 40px;
+    }
+
+    .modal-ability-item img {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+    }
+
+    .close-modal {
+      background: #3a4a62;
+      border: none;
+      color: white;
+      font-weight: bold;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      width: 100%;
+      border: 1px solid #a98442;
+      transition: 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .close-modal:hover {
+      background: #b49147;
+      color: #0f1a24;
+      box-shadow: 0 0 15px #dbb158;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      text-align: center;
+      opacity: 0.7;
+      color: #7e8da3;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1>⚔️ LOREKEEPERS ⚔️</h1>
+    <div class="sub"><i class="fas fa-scroll" style="margin-right: 10px;"></i>хроники Dota 2 · лор и способности</div>
+  </header>
+
+  <div class="hero-grid" id="heroGrid"></div>
+
+  <footer class="footer">
+    <i class="fas fa-crown"></i> кликай на карточку или кнопку — узнай полный лор <i class="fas fa-crown"></i>
+  </footer>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card">
+    <div class="modal-header">
+      <img class="modal-image" id="modalImg" src="" alt="hero">
+      <div>
+        <div class="modal-title" id="modalName">Invoker</div>
+        <div class="modal-sub" id="modalTitle">Arsenal Magus</div>
+      </div>
+    </div>
+    <div class="modal-lore" id="modalLore">Полный текст легенды...</div>
+    <div class="modal-abilities" id="modalAbilitiesBlock">
+      <p><i class="fas fa-magic" style="margin-right: 6px;"></i>Способности:</p>
+      <div class="modal-ability-list" id="modalAbilityList"></div>
+    </div>
+    <button class="close-modal" id="closeModalBtn"><i class="fas fa-times-circle"></i> Закрыть</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ---------- БАЗА ДАННЫХ: персонажи + способности (иконки с Dota 2 вики / cdn) ----------
+    const heroes = [
+      {
+        name: "Invoker",
+        title: "Arsenal Magus",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png",
+        shortLore: "Маг, владеющий всеми стихиями. Его память хранит секреты мироздания, а высокомерие не знает границ.",
+        fullLore: "Карл, он же Invoker, — древний маг, чьё мастерство заклинаний позволяет комбинировать три элемента: Quas, Wex и Exort. Он помнит времена до падения Небесной Кузни и ищет знания, способные изменить саму реальность. Многие считают его безумцем, но никто не смеет бросить вызов его магии.",
+        abilities: [
+          { name: "Quas", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/invoker_quas.png" },
+          { name: "Wex", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/invoker_wex.png" },
+          { name: "Exort", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/invoker_exort.png" },
+          { name: "Invoke", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/invoker_invoke.png" }
+        ]
+      },
+      {
+        name: "Juggernaut",
+        title: "Yurnero",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png",
+        shortLore: "Последний мастер клинка с острова Масок. Честь и ярость слились в смертоносном танце.",
+        fullLore: "Yurnero был изгнан с острова Масок после катастрофы, уничтожившей его народ. Владея древним искусством клинка, он странствует, ища справедливости. Его маска скрывает боль утраты, а клинок не знает пощады. Легенда гласит, что Omnislash способен рассечь саму судьбу.",
+        abilities: [
+          { name: "Blade Fury", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/juggernaut_blade_fury.png" },
+          { name: "Healing Ward", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/juggernaut_healing_ward.png" },
+          { name: "Blade Dance", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/juggernaut_blade_dance.png" },
+          { name: "Omnislash", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/juggernaut_omni_slash.png" }
+        ]
+      },
+      {
+        name: "Crystal Maiden",
+        title: "Rylai",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png",
+        shortLore: "Ледяная волшебница, сбежавшая из ледяных пустошей. Сердце холодно, но магия согревает союзников.",
+        fullLore: "Рилай покинула родные земли, чтобы найти предназначение. Она управляет силами холода, замораживая врагов и усиливая ману соратников. Несмотря на ледяную внешность, верит в добро и борется против тирании прошлого.",
+        abilities: [
+          { name: "Crystal Nova", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/crystal_maiden_crystal_nova.png" },
+          { name: "Frostbite", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/crystal_maiden_frostbite.png" },
+          { name: "Arcane Aura", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/crystal_maiden_brilliance_aura.png" },
+          { name: "Freezing Field", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/crystal_maiden_freezing_field.png" }
+        ]
+      },
+      {
+        name: "Pudge",
+        title: "Butcher",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png",
+        shortLore: "Мясник с Полей Свежевания. Его крюк достанет даже из преисподней.",
+        fullLore: "Пудж — существо, рождённое из гниющих останков на полях вечной резни. Он обожает «свежее мясо». Знаменитым крюком он притягивает жертв, чтобы разорвать их. Ходят слухи, что в его утробе заключена душа древнего демона голода.",
+        abilities: [
+          { name: "Meat Hook", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/pudge_meat_hook.png" },
+          { name: "Rot", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/pudge_rot.png" },
+          { name: "Flesh Heap", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/pudge_flesh_heap.png" },
+          { name: "Dismember", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/pudge_dismember.png" }
+        ]
+      },
+      {
+        name: "Phantom Assassin",
+        title: "Mortred",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png",
+        shortLore: "Тень, скользящая между мирами. Её кинжалы не знают промаха.",
+        fullLore: "Мордред — член сестринства Завуалированной Госпожи. Она способна становиться невидимой и наносить критические удары. Её предназначение — исполнять волю Оракула, устраняя тех, кто угрожает равновесию. Каждый удар — молитва тёмным силам.",
+        abilities: [
+          { name: "Stifling Dagger", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/phantom_assassin_stifling_dagger.png" },
+          { name: "Phantom Strike", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/phantom_assassin_phantom_strike.png" },
+          { name: "Blur", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/phantom_assassin_blur.png" },
+          { name: "Coup de Grace", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/phantom_assassin_coup_de_grace.png" }
+        ]
+      },
+      {
+        name: "Earthshaker",
+        title: "Raigor Stonehoof",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earthshaker.png",
+        shortLore: "Сын гор, пробудившийся после векового сна. Шаги сотрясают землю.",
+        fullLore: "Рейгор — один из последних каменных великанов. Пробуждённый катаклизмами, он использует невероятную силу, чтобы раскалывать землю и оглушать врагов. Его тотем — осколок сердца мира, резонирующий с тектонической энергией.",
+        abilities: [
+          { name: "Fissure", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/earthshaker_fissure.png" },
+          { name: "Enchant Totem", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/earthshaker_enchant_totem.png" },
+          { name: "Aftershock", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/earthshaker_aftershock.png" },
+          { name: "Echo Slam", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/earthshaker_echo_slam.png" }
+        ]
+      },
+      {
+        name: "Windranger",
+        title: "Lyralei",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/windranger.png",
+        shortLore: "Лучница, чьи стрелы быстрее ветра. Защитница лесов и любительница приключений.",
+        fullLore: "Лиралей выросла среди зелёных чащ, где ветер нашёптывал секреты стрельбы. Она неуловима и весела, но в бою становится смертоносным вихрем. Powershot пробивает любую броню, а сама она ускользает от погони, оседлав потоки воздуха.",
+        abilities: [
+          { name: "Shackleshot", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/windrunner_shackleshot.png" },
+          { name: "Powershot", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/windrunner_powershot.png" },
+          { name: "Windrun", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/windrunner_windrun.png" },
+          { name: "Focus Fire", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/windrunner_focusfire.png" }
+        ]
+      },
+      {
+        name: "Anti-Mage",
+        title: "Magina",
+        image: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png",
+        shortLore: "Охотник на магов, чей клинок высасывает ману. Живой кошмар для чародеев.",
+        fullLore: "Магина — последний выживший из монастыря Турстаккури, уничтоженного магией Мёртвого Бога. Он посвятил жизнь искоренению колдовства. Его клинок разрушает саму суть магии, лишая врагов способности колдовать.",
+        abilities: [
+          { name: "Mana Break", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/antimage_mana_break.png" },
+          { name: "Blink", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/antimage_blink.png" },
+          { name: "Counterspell", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/antimage_counterspell.png" },
+          { name: "Mana Void", icon: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/antimage_mana_void.png" }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('heroGrid');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalName = document.getElementById('modalName');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalLore = document.getElementById('modalLore');
+    const modalImg = document.getElementById('modalImg');
+    const modalAbilityList = document.getElementById('modalAbilityList');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    // Рендер карточек
+    function renderCards() {
+      let html = '';
+      heroes.forEach((hero, idx) => {
+        // генерим мини-иконки способностей
+        let abilitiesHtml = '';
+        hero.abilities.slice(0,4).forEach(ab => {
+          abilitiesHtml += `
+            <div class="ability-item">
+              <img class="ability-img" src="${ab.icon}" alt="${ab.name}" loading="lazy">
+              <span class="ability-name">${ab.name}</span>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="hero-card" data-hero-index="${idx}">
+            <img class="hero-image" src="${hero.image}" alt="${hero.name}" loading="lazy">
+            <div class="hero-name">${hero.name}</div>
+            <div class="hero-title">${hero.title}</div>
+            <div class="abilities">
+              <div class="abilities-title"><i class="fas fa-bolt"></i> способности</div>
+              <div class="ability-icons">
+                ${abilitiesHtml}
+              </div>
+            </div>
+            <div class="lore-preview">${hero.shortLore}</div>
+            <button class="btn-lore" data-action="open" data-hero-index="${idx}">
+              <i class="fas fa-book-open"></i> Читать лор
+            </button>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function openModal(index) {
+      const hero = heroes[index];
+      if (!hero) return;
+      
+      modalName.textContent = hero.name;
+      modalTitle.textContent = hero.title;
+      modalLore.textContent = hero.fullLore;
+      modalImg.src = hero.image;
+      modalImg.alt = hero.name;
+      
+      // заполняем способности в модалке
+      let modalAbHtml = '';
+      hero.abilities.forEach(ab => {
+        modalAbHtml += `
+          <div class="modal-ability-item">
+            <img src="${ab.icon}" alt="${ab.name}">
+            <span>${ab.name}</span>
+          </div>
+        `;
+      });
+      modalAbilityList.innerHTML = modalAbHtml;
+      
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Делегирование событий
+    function setupListeners() {
+      grid.addEventListener('click', (e) => {
+        const button = e.target.closest('.btn-lore');
+        if (button && button.dataset.action === 'open') {
+          const idx = button.dataset.heroIndex;
+          if (idx !== undefined) openModal(parseInt(idx, 10));
+          return;
+        }
+
+        const card = e.target.closest('.hero-card');
+        if (card) {
+          if (e.target.closest('.btn-lore')) return;
+          const idx = card.dataset.heroIndex;
+          if (idx !== undefined) openModal(parseInt(idx, 10));
+        }
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    }
+
+    renderCards();
+    setupListeners();
+  })();
+</script>
+</body>
+</html>
